@@ -1,0 +1,24 @@
+.film {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 9px;
+  font-size: 0.94rem;
+  color: var(--color-umber);
+  font-weight: 600;
+  width: fit-content;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.film svg {
+  width: 21px;
+  height: 21px;
+}
+
+@media (hover: hover) {
+  .film:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}

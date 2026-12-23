@@ -1,0 +1,29 @@
+.heading {
+  font: 400 clamp(3.2rem, min(7.7vw, 12.4svh), 11rem) / 0.93 var(--font-display);
+  letter-spacing: -0.05em;
+  margin: 0.32em 0 0.11em -0.035em;
+  color: var(--color-ink);
+}
+
+.h2 {
+  font-size: clamp(3.2rem, min(6.7vw, 10svh), 10rem);
+}
+
+.accent {
+  color: var(--color-umber);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  /* reference <em> stays italic — folio-i.woff */
+}
+
+@media (max-width: 760px) {
+  .heading {
+    font-size: clamp(2.42rem, min(11.45vw, 7.8svh), 5rem);
+    line-height: 0.96;
+    margin-top: 0.32em;
+  }
+  .h2 {
+    font-size: clamp(2.65rem, 11.8vw, 4.75rem);
+    margin-block: 18px 26px;
+  }
+}

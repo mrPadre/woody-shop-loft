@@ -1,0 +1,39 @@
+.expand {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  position: absolute;
+  z-index: 1;
+  bottom: var(--inset, 24px);
+  right: var(--inset, 24px);
+  width: 46px;
+  height: 46px;
+  background: var(--color-expand-bg);
+  border: 1px solid var(--color-expand-border);
+  color: #fff;
+  transition: background var(--duration) var(--ease);
+  cursor: zoom-in;
+}
+
+.expand svg {
+  width: 19px;
+  height: 19px;
+}
+
+.expand:focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 760px) {
+  .expand {
+    height: 44px;
+    width: 44px;
+  }
+}
+
+@media (hover: hover) {
+  .expand:hover {
+    background: var(--color-umber);
+  }
+}

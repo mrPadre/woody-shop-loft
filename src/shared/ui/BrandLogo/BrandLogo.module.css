@@ -1,0 +1,52 @@
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.125em;
+  font-size: 0.94rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  min-height: 44px;
+  color: var(--color-ink);
+}
+
+.mark {
+  height: 30px;
+  width: 43px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+@media (min-width: 761px) and (max-width: 990px) {
+  .brand {
+    gap: 7px;
+    font-size: 0.82rem;
+  }
+  .mark {
+    width: 32px;
+  }
+}
+
+@media (max-width: 760px) {
+  .brand {
+    font-size: 0.82rem;
+    gap: 8px;
+  }
+  .mark {
+    width: 34px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    letter-spacing: 0.07em;
+  }
+}
+
+@media (hover: hover) {
+  a.brand:hover {
+    color: var(--color-umber);
+  }
+}

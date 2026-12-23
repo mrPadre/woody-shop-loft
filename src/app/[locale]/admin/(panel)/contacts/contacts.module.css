@@ -1,0 +1,12 @@
+.empty {
+  padding: 28px;
+  border: 1px solid var(--color-rule);
+  background: var(--admin-card);
+  color: var(--color-copy);
+  font: 0.95rem / 1.45 var(--font-body);
+}
+
+.message {
+  max-width: 28ch;
+  white-space: pre-wrap;
+}

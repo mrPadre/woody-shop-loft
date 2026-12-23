@@ -1,0 +1,319 @@
+.dialog {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-on-dialog);
+  overflow: hidden;
+}
+
+.chrome,
+.stage,
+.view {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.footer,
+.zoomHit {
+  min-width: 0;
+}
+
+.thumbs {
+  justify-content: safe center;
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--color-dialog) 88%, black);
+  backdrop-filter: blur(10px);
+}
+
+.chrome {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 4px;
+}
+
+.barText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.counter {
+  font: 600 0.72rem/1.2 var(--font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-on-dialog) 55%, transparent);
+}
+
+.caption {
+  font: 400 1.05rem/1.25 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--color-on-dialog);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iconBtn {
+  width: 46px;
+  height: 46px;
+  border: 1px solid color-mix(in srgb, var(--color-on-dialog) 18%, transparent);
+  background: color-mix(in srgb, var(--color-on-dialog) 6%, transparent);
+  color: var(--color-on-dialog);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.iconBtn:hover {
+  background: color-mix(in srgb, var(--color-on-dialog) 14%, transparent);
+  border-color: color-mix(in srgb, var(--color-on-dialog) 35%, transparent);
+}
+
+.stage {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  margin: 8px 0 12px;
+}
+
+.view {
+  width: min(100%, 1200px);
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-on-dialog) 10%, transparent);
+  background:
+    radial-gradient(80% 70% at 50% 40%, color-mix(in srgb, var(--color-on-dialog) 5%, transparent), transparent 70%),
+    color-mix(in srgb, black 25%, transparent);
+  touch-action: none;
+}
+
+.viewZoomed {
+  cursor: grab;
+}
+
+.viewZoomed:active {
+  cursor: grabbing;
+}
+
+.zoomHit {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+  transition: transform 0.28s ease;
+  will-change: transform;
+}
+
+.zoomHitOn {
+  cursor: grab;
+}
+
+.zoomHitOn:active {
+  cursor: grabbing;
+}
+
+.image {
+  display: block;
+  max-width: min(100%, 1200px);
+  max-height: calc(100svh - 180px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  box-shadow: 0 24px 80px color-mix(in srgb, black 45%, transparent);
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--color-on-dialog) 18%, transparent);
+  background: color-mix(in srgb, var(--color-dialog) 55%, transparent);
+  color: var(--color-on-dialog);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(8px);
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.nav:hover {
+  background: color-mix(in srgb, var(--color-on-dialog) 14%, transparent);
+  border-color: color-mix(in srgb, var(--color-on-dialog) 35%, transparent);
+}
+
+.navPrev {
+  left: 0;
+}
+
+.navNext {
+  right: 0;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 4px;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px;
+  scrollbar-width: none;
+  max-width: min(70vw, 640px);
+}
+
+.thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.thumb {
+  flex: none;
+  width: 56px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-on-dialog) 14%, transparent);
+  background: color-mix(in srgb, var(--color-on-dialog) 6%, transparent);
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0.55;
+  transition: opacity var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbOn {
+  opacity: 1;
+  border-color: var(--color-on-dialog);
+}
+
+.thumb:hover {
+  opacity: 1;
+}
+
+.hint {
+  font: 0.88rem/1.3 var(--font-body);
+  color: color-mix(in srgb, var(--color-on-dialog) 55%, transparent);
+}
+
+.scaleBtn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid color-mix(in srgb, var(--color-on-dialog) 18%, transparent);
+  background: transparent;
+  color: var(--color-on-dialog);
+  font: 0.92rem/1 var(--font-body);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.scaleBtn:hover {
+  background: color-mix(in srgb, var(--color-on-dialog) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-on-dialog) 35%, transparent);
+}
+
+.dialog :focus-visible {
+  outline: 2px solid var(--color-on-dialog);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .chrome {
+    padding:
+      max(10px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom))
+      max(10px, env(safe-area-inset-left));
+  }
+
+  .caption {
+    font-size: 0.98rem;
+  }
+
+  .image {
+    max-height: calc(100svh - 200px);
+  }
+
+  .nav {
+    width: 42px;
+    height: 42px;
+  }
+
+  .navPrev {
+    left: 4px;
+  }
+
+  .navNext {
+    right: 4px;
+  }
+
+  .footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .thumbs {
+    max-width: 100%;
+  }
+
+  .scaleBtn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoomHit,
+  .thumb,
+  .nav,
+  .iconBtn,
+  .scaleBtn {
+    transition: none;
+  }
+}

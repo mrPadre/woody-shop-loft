@@ -1,0 +1,47 @@
+# Development stack — custom host ports to avoid clashing with sibling projects.
+# App 3100 · Postgres 5435 · MinIO 9012/9013 · Next can also run on host via npm run dev
+name: woody-loft-shop
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: woody-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: woody
+      POSTGRES_PASSWORD: woody_secret
+      POSTGRES_DB: woody_db
+    ports:
+      - 5435:5432
+    volumes:
+      - woody-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U woody -d woody_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    # Local dev: public MinIO. The old FIPS tag (minio/minio:RELEASE.2022-…fips)
+    # is no longer pullable from Docker Hub and is only needed on CPUs without x86-64-v2.
+    image: minio/minio:latest
+    container_name: woody-minio
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    ports:
+      - "9012:9000"
+      - "9013:9001"
+    volumes:
+      - woody-miniodata:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  woody-pgdata:
+  woody-miniodata:

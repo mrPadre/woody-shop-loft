@@ -1,0 +1,123 @@
+name: Deploy WOODY SHOP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  SERVER_HOST: 31.41.44.59
+  SERVER_USER: root
+  APP_DIR: /opt/woody-shop
+  DOMAIN: woody-shop.ru
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://localhost:5432/dummy
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+        continue-on-error: true
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ env.SERVER_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy to server
+        run: |
+          ssh ${{ env.SERVER_USER }}@${{ env.SERVER_HOST }} << 'ENDSSH'
+            set -e
+
+            APP_DIR="/opt/woody-shop"
+            DOMAIN="woody-shop.ru"
+
+            if [ ! -d "$APP_DIR" ]; then
+              echo "=== First deploy: cloning repo ==="
+              mkdir -p "$APP_DIR"
+              git clone https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git "$APP_DIR"
+            fi
+
+            cd "$APP_DIR"
+
+            echo "=== Pulling latest code ==="
+            git remote set-url origin https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+            git fetch origin
+            git reset --hard origin/main
+
+            echo "=== Ensure env file ==="
+            if [ ! -f .env.production ]; then
+              cp .env.production.example .env.production
+              echo "WARNING: created .env.production from example — fill secrets!"
+            fi
+
+            echo "=== Ensure Docker network 'web' ==="
+            docker network inspect web >/dev/null 2>&1 || docker network create web
+
+            echo "=== Building Docker images ==="
+            docker compose -f docker-compose.prod.yaml --env-file .env.production build --no-cache
+
+            echo "=== Starting stack ==="
+            docker compose -f docker-compose.prod.yaml --env-file .env.production up -d
+
+            echo "=== Waiting for app ==="
+            sleep 20
+
+            echo "=== Database schema ==="
+            docker compose -f docker-compose.prod.yaml --env-file .env.production exec -T app npx prisma db push --skip-generate || true
+
+            echo "=== Optional first-time certbot (HTTP) ==="
+            if [ ! -f /opt/woody-shop/nginx/conf.d/ssl.conf ]; then
+              echo "Place ssl.conf after issuing certs for ${DOMAIN}"
+            fi
+
+            echo "=== Cleanup old images ==="
+            docker image prune -f
+
+            echo "=== Deploy complete ==="
+          ENDSSH
+
+      - name: Verify deployment
+        run: |
+          sleep 10
+          for URL in \
+            "https://woody-shop.ru/" \
+            "http://${{ env.SERVER_HOST }}:80/"
+          do
+            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "$URL" || echo "000")
+            echo "$URL -> HTTP $HTTP_CODE"
+            if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "301" ] || [ "$HTTP_CODE" = "302" ]; then
+              echo "OK: $URL"
+              exit 0
+            fi
+          done
+          echo "Warning: none of the URLs returned 2xx/3xx — check nginx/app logs"

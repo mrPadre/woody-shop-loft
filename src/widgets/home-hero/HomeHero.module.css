@@ -1,0 +1,174 @@
+.home {
+  display: grid;
+  min-height: max(540px, 100svh);
+  background: var(--color-paper);
+  grid-template-columns: 43% 57%;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "head pic"
+    "intro pic"
+    "browse pic";
+}
+
+.header {
+  grid-area: head;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--edge);
+  gap: 10px;
+  height: 44px;
+  margin-inline: var(--side);
+}
+
+.intro {
+  grid-area: intro;
+  align-self: center;
+  padding: clamp(35px, 6svh, 92px) 0;
+  margin-inline: var(--side);
+}
+
+.browse {
+  grid-area: browse;
+  display: flex;
+  align-items: center;
+  gap: clamp(15px, 1.6vw, 32px);
+  border-top: 1px solid var(--color-rule);
+  padding: clamp(20px, 3.8svh, 48px) 0 0;
+  margin-bottom: calc(var(--edge) + 1svh);
+  margin-inline: var(--side);
+}
+
+.disc {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(52px, 4.6vw, 75px);
+  aspect-ratio: 1;
+  background: var(--color-ink);
+  color: white;
+  transition: background 0.3s;
+}
+
+.disc svg {
+  width: 43%;
+  height: auto;
+  stroke-width: 1.35;
+}
+
+.prompt {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-umber);
+}
+
+.name {
+  display: block;
+  margin-top: 5px;
+  font: 400 clamp(1.34rem, 2.1vw, 3rem) / 1.1 var(--font-display-soft);
+  color: var(--color-ink);
+  text-transform: none;
+  letter-spacing: -0.025em;
+}
+
+.room {
+  grid-area: pic;
+}
+
+.room :global(.img),
+.room img {
+  object-position: 50% 36%;
+}
+
+/* gradient overlay on room photo */
+.room::after {
+  content: "";
+  position: absolute;
+  inset: 78% 0 0;
+  background: linear-gradient(transparent, #1a120bb0);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (min-aspect-ratio: 19/10) and (min-width: 761px) {
+  .home {
+    grid-template-columns: 49% 51%;
+  }
+  .room img {
+    object-position: 50% 32%;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 990px) {
+  .home {
+    grid-template-columns: 46% 54%;
+  }
+}
+
+@media (max-aspect-ratio: 11/10) and (min-width: 761px) {
+  .home {
+    grid-template-columns: 46% 54%;
+  }
+}
+
+@media (max-width: 760px) {
+  .home {
+    grid-template-columns: 100%;
+    min-height: 100svh;
+    grid-template-areas:
+      "head"
+      "intro"
+      "pic"
+      "browse";
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  .intro {
+    padding: clamp(14px, 2.65svh, 32px) 0 clamp(20px, 3svh, 36px);
+  }
+
+  .room {
+    min-height: min(93vw, 46svh);
+    --inset: 18px;
+  }
+
+  .room img {
+    object-position: 50% 38%;
+  }
+
+  .browse {
+    padding: 20px 0 max(20px, env(safe-area-inset-bottom));
+    border: 0;
+    margin-bottom: 0;
+  }
+
+  .name {
+    font-size: clamp(1.3rem, 5.9vw, 2rem);
+  }
+
+  .disc {
+    width: 49px;
+  }
+}
+
+@media (max-width: 360px) {
+  .name {
+    font-size: 1.17rem;
+  }
+}
+
+@media (hover: hover) {
+  .browse:hover .disc {
+    background: var(--color-umber);
+  }
+}
+
+.regionNote {
+  margin: clamp(12px, 1.8vh, 22px) 0 0;
+  max-width: 36ch;
+  font: 0.92rem / 1.45 var(--font-body);
+  color: var(--color-copy);
+}

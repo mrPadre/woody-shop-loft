@@ -1,0 +1,97 @@
+.dialog {
+  background: #191816;
+  color: #fffaf0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  font-family: var(--font-body);
+}
+
+.bar,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 3vw;
+  font-size: 0.94rem;
+}
+
+.bar {
+  padding-top: max(8px, env(safe-area-inset-top));
+}
+
+.controls {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  justify-content: center;
+}
+
+.controls a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  color: inherit;
+}
+
+.exit {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  grid-template: 100% / 100%;
+}
+
+.screen video {
+  width: min(100%, (100dvh - 124px) * 16 / 9);
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #191816;
+}
+
+.error {
+  position: absolute;
+  top: 15%;
+  background: #191816;
+  padding: 12px 22px;
+}
+
+.error button {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  color: white;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.dialog :focus-visible {
+  outline-color: #fffaf0;
+}
+
+@media (hover: hover) {
+  .controls a:hover,
+  .error button:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}

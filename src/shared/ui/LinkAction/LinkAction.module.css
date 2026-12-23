@@ -1,0 +1,43 @@
+.action {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.94rem;
+  gap: 9px;
+  white-space: nowrap;
+  width: fit-content;
+  color: var(--color-ink);
+}
+
+.action svg {
+  width: 21px;
+  height: 21px;
+}
+
+@media (min-width: 761px) and (max-width: 990px) {
+  .action {
+    gap: 5px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .action {
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .action {
+    font-size: 0.875rem;
+  }
+}
+
+@media (hover: hover) {
+  .action:hover {
+    color: var(--color-umber);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}

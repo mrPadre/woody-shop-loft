@@ -1,0 +1,63 @@
+/* Design tokens — source of truth from WOODY-SHOP-ref/site/style.css */
+:root {
+  /* color */
+  --color-ink: #25231f;
+  --color-umber: #87502f;
+  --color-paper: #f6f3eb;
+  --color-rule: #c8c0b4;
+  --color-copy: #50493f;
+  --color-photo-bg: #d9cebf;
+  --color-dialog: #191816;
+  --color-on-dialog: #fffaf0;
+  --color-focus: #a55024;
+  --color-white: #ffffff;
+  --color-caption-shadow: #291505;
+  --color-expand-bg: #1f171068;
+  --color-expand-border: #fff9;
+  --color-fold-mid: #aa9077;
+  --color-fold-light: #fffaf0;
+
+  /* admin */
+  --admin-bg: #efe8dc;
+  --admin-sidebar: #e7dccd;
+  --admin-card: #fffdf7;
+  --admin-input: #fffef9;
+
+  /* type — Folio via next/font/local (--font-folio); stacks match reference */
+  --font-display: var(--font-folio, "Folio"), "Times New Roman", serif;
+  --font-display-soft: var(--font-folio, "Folio"), Georgia, serif;
+  --font-body: Arial, Helvetica, sans-serif;
+
+  /* layout */
+  --side: 5.2vw;
+  --edge: clamp(25px, 5.6svh, 78px);
+
+  /* motion */
+  --duration: 0.25s;
+  --duration-slow: 0.65s;
+  --ease: ease;
+
+  /* a11y */
+  --hit-target: 44px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --side: 6vw;
+    --edge: 14px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 990px) {
+  :root {
+    --side: 3.6vw;
+  }
+}
+
+@media (max-aspect-ratio: 11/10) and (min-width: 761px) {
+  :root {
+    --side: 3.6vw;
+  }
+}

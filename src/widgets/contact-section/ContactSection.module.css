@@ -1,0 +1,169 @@
+.page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--edge) clamp(24px, 4.6vw, 96px);
+  background: var(--color-paper);
+  --side: clamp(24px, 4.6vw, 96px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  flex: none;
+  margin-bottom: clamp(18px, 3vh, 36px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 22px);
+}
+
+.grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: stretch;
+}
+
+.infoCol {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.6vh, 32px);
+}
+
+.intro {
+  flex: none;
+  min-width: 0;
+}
+
+.title {
+  font-size: clamp(2.85rem, min(5.4vw, 9vh), 5.6rem) !important;
+  line-height: 0.93 !important;
+  margin: 0.22em 0 0.18em !important;
+  letter-spacing: -0.045em !important;
+}
+
+.lead {
+  margin: 0;
+  max-width: 34ch;
+  font: clamp(1.12rem, 1.35vw, 1.45rem) / 1.5 var(--font-body);
+  color: var(--color-copy);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 2.4vh, 28px) clamp(20px, 2.5vw, 36px);
+  margin-top: auto;
+  padding-top: clamp(16px, 2.2vh, 24px);
+  border-top: 1px solid var(--color-rule);
+}
+
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.infoLabel {
+  font: 600 0.78rem / 1.2 var(--font-body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-umber);
+}
+
+.infoPhone {
+  font: 400 clamp(1.85rem, 2.6vw, 3.15rem) / 1.05 var(--font-display-soft);
+  letter-spacing: -0.035em;
+  color: var(--color-ink);
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.infoLink {
+  font: 400 clamp(1.28rem, 1.7vw, 1.95rem) / 1.15 var(--font-display-soft);
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  width: fit-content;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: color-mix(in srgb, var(--color-umber) 35%, transparent);
+}
+
+.infoText {
+  margin: 0;
+  font: 1.15rem / 1.4 var(--font-body);
+  color: var(--color-copy);
+}
+
+.messengers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.formCol {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(16px, 2vw, 28px);
+  border: 1px solid var(--color-rule);
+  background: color-mix(in srgb, var(--color-white) 40%, var(--color-paper));
+}
+
+.formTitle {
+  margin: 0 0 10px;
+  font: 400 clamp(1.65rem, 2.2vw, 2.35rem) / 1.1 var(--font-display-soft);
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.formLead {
+  margin: 0 0 18px;
+  max-width: 36ch;
+  font: 1.08rem / 1.5 var(--font-body);
+  color: var(--color-copy);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+  }
+
+  .infoPhone {
+    white-space: normal;
+    font-size: clamp(1.45rem, 7vw, 1.95rem);
+  }
+}
+
+@media (hover: hover) {
+  .infoPhone:hover,
+  .infoLink:hover {
+    color: var(--color-umber);
+    text-decoration-color: var(--color-umber);
+  }
+}

@@ -1,0 +1,86 @@
+.photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-photo-bg);
+  color: #fff;
+  cursor: zoom-in;
+  --inset: clamp(24px, 3.4vw, 70px);
+}
+
+.link {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease);
+}
+
+.expand {
+  bottom: var(--inset);
+  right: var(--inset);
+}
+
+.caption {
+  position: absolute;
+  z-index: 1;
+  left: var(--inset);
+  bottom: var(--inset);
+  height: 46px;
+  line-height: 46px;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 5px var(--color-caption-shadow);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: #fffc;
+  color: #fff;
+}
+
+.photo:after {
+  content: none;
+}
+
+.closeup {
+  height: clamp(108px, 22svh, 23vw);
+  --inset: 16px;
+}
+
+.closeup .img {
+  object-position: 50% 52%;
+}
+
+/* room hero gradient from 78% */
+.photo.hasGradient:after {
+  content: "";
+  position: absolute;
+  inset: 78% 0 0;
+  background: linear-gradient(transparent, #1a120bb0);
+  pointer-events: none;
+}
+
+.photo:focus-within .link:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: -8px;
+}
+
+@media (hover: hover) {
+  .photo:hover .img,
+  .photo:focus-within .img {
+    transform: scale(1.018);
+  }
+}
+
+@media (max-width: 760px) {
+  .caption {
+    height: 44px;
+    line-height: 44px;
+  }
+}
