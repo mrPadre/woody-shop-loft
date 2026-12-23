@@ -2,6 +2,9 @@
 
 import { z } from "zod";
 import { createContactRequest } from "@/entities/contact-request";
+import { contactNotifyEmail } from "@/shared/config/contacts";
+import { sendMail } from "@/shared/lib/mail";
+import { renderLeadEmailHtml, renderLeadEmailText } from "@/shared/lib/mail-templates";
 
 const schema = z.object({
   name: z.string().min(2),
@@ -24,6 +27,24 @@ export async function submitContactRequest(raw: unknown) {
       message: parsed.data.message,
       product: parsed.data.product || undefined,
     });
+
+    const lead = {
+      name: parsed.data.name,
+      phone: parsed.data.phone,
+      email: parsed.data.email || undefined,
+      product: parsed.data.product || undefined,
+      message: parsed.data.message,
+      adminUrl: process.env.ADMIN_LEADS_URL || undefined,
+    };
+
+    await sendMail({
+      to: contactNotifyEmail,
+      subject: `WOODY SHOP — заявка с сайта (${parsed.data.name})`,
+      text: renderLeadEmailText(lead),
+      html: renderLeadEmailHtml(lead),
+      replyTo: parsed.data.email || undefined,
+    });
+
     return { ok: true as const };
   } catch {
     return { ok: false as const, error: "Не удалось сохранить заявку" };

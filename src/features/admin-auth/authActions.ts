@@ -1,7 +1,12 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { loginAdmin, logoutAdmin } from "@/shared/lib/auth";
+import {
+  changeAdminPassword,
+  loginAdmin,
+  logoutAdmin,
+  requireAdmin,
+} from "@/shared/lib/auth";
 
 export type LoginFormState = {
   ok: boolean;
@@ -33,4 +38,34 @@ export async function loginAction(
 export async function logoutAction(): Promise<void> {
   await logoutAdmin();
   redirect("/admin/login");
+}
+
+export type ChangePasswordState = {
+  ok: boolean;
+  error?: string;
+  success?: string;
+};
+
+export async function changePasswordAction(
+  _prev: ChangePasswordState,
+  formData: FormData,
+): Promise<ChangePasswordState> {
+  const session = await requireAdmin();
+
+  const current = String(formData.get("currentPassword") ?? "");
+  const next = String(formData.get("newPassword") ?? "");
+  const confirm = String(formData.get("confirmPassword") ?? "");
+
+  if (!current || !next || !confirm) {
+    return { ok: false, error: "Заполните все поля" };
+  }
+  if (next !== confirm) {
+    return { ok: false, error: "Новые пароли не совпадают" };
+  }
+
+  const result = await changeAdminPassword(session.email, current, next);
+  if (!result.ok) {
+    return { ok: false, error: result.error };
+  }
+  return { ok: true, success: "Пароль обновлён" };
 }

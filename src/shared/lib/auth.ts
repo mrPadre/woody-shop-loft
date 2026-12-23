@@ -86,3 +86,31 @@ export async function requireAdmin(): Promise<AdminIdentity> {
 export async function hasAdminSession(): Promise<boolean> {
   return Boolean(await getSession());
 }
+
+export async function changeAdminPassword(
+  email: string,
+  currentPassword: string,
+  nextPassword: string
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const given = email.toLowerCase().trim();
+  const admin = await prisma.adminUser.findUnique({ where: { email: given } });
+  if (!admin) {
+    dummyVerify(currentPassword);
+    return { ok: false, error: "Аккаунт не найден" };
+  }
+  if (!verifyScrypt(currentPassword, admin.passwordHash)) {
+    return { ok: false, error: "Текущий пароль неверен" };
+  }
+  if (nextPassword.length < 8) {
+    return { ok: false, error: "Новый пароль должен быть не короче 8 символов" };
+  }
+  if (nextPassword === currentPassword) {
+    return { ok: false, error: "Новый пароль совпадает с текущим" };
+  }
+
+  await prisma.adminUser.update({
+    where: { email: given },
+    data: { passwordHash: hashAdminPassword(nextPassword) },
+  });
+  return { ok: true };
+}
