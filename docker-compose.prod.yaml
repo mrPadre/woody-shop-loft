@@ -8,6 +8,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      target: runner
     container_name: woody-app
     restart: unless-stopped
     env_file: .env.production
@@ -46,10 +47,8 @@ services:
       retries: 5
 
   minio:
-    # Prod previously pinned a FIPS tag for CPUs without x86-64-v2.
-    # That tag is no longer published on Docker Hub — use current MinIO.
-    # If the target CPU truly lacks x86-64-v2, restore a local FIPS image by digest.
-    image: minio/minio:latest
+    # CPU on prod lacks x86-64-v2 — use the local FIPS image already on the host.
+    image: minio/minio:RELEASE.2022-12-12T19-27-27Z.fips
     container_name: woody-minio
     restart: unless-stopped
     environment:
@@ -64,6 +63,7 @@ services:
     # (FIPS MinIO rejects external SigV4 — app SDK on the Docker network works).
 
   nginx:
+    profiles: ["edge"]
     image: nginx:alpine
     container_name: woody-nginx
     restart: unless-stopped
@@ -82,6 +82,7 @@ services:
       - web
 
   certbot:
+    profiles: ["edge"]
     image: certbot/certbot:latest
     container_name: woody-certbot
     restart: unless-stopped
@@ -102,7 +103,7 @@ services:
     volumes:
       - ./scripts/backup.sh:/backup.sh:ro
       - woody-backups:/backups
-    entrypoint: /bin/sh -c "chmod +x /backup.sh && /backup.sh"
+    entrypoint: ["/bin/sh", "/backup.sh"]
     depends_on:
       - postgres
     networks:

@@ -7,15 +7,9 @@ import {
   getAdjacentProducts,
   getProductBySlug,
   getProductPhotos,
-  listAllProducts,
 } from "@/entities/product";
 
 export const dynamic = "force-dynamic";
-
-export async function generateStaticParams() {
-  const all = await listAllProducts();
-  return locales.flatMap((locale) => all.map((p) => ({ locale, slug: p.slug })));
-}
 
 export async function generateMetadata({
   params,
